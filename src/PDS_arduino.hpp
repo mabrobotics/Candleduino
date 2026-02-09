@@ -21,7 +21,7 @@ public:
         uint8_t bufferSize = 4 + sizeof(uint8_t) + sizeof(uint32_t);
         uint8_t buffer[bufferSize] = {0};
         uint8_t respBuffer[bufferSize] = {0};
-        buffer[0] = FRAME_WRITE_PROPERTY_FD;
+        buffer[0] = val(P::FRAME_WRITE_PROPERTY_FD);
         buffer[1] = module.type;
         if (module.index > 0 && module.index <= 6)
             buffer[2] = module.index;
@@ -59,7 +59,7 @@ public:
         uint8_t buffer[bufferSize] = {0};
         uint8_t respBuffer[bufferSize] = {0};
         respBuffer[0] = 0x01;
-        buffer[0] = FRAME_READ_PROPERTY_FD;
+        buffer[0] = val(P::FRAME_READ_PROPERTY_FD);
         buffer[1] = module.type;
         if (module.index > 0 && module.index <= 6)
             buffer[2] = module.index;
@@ -107,7 +107,7 @@ public:
         uint8_t buffer[bufferSize] = {0};
         uint8_t respBuffer[bufferSize] = {0};
 
-        buffer[0] = FRAME_WRITE_PROPERTY_FD;
+        buffer[0] = val(P::FRAME_WRITE_PROPERTY_FD);
         buffer[1] = module.type;
         buffer[2] = module.index;
         buffer[3] = (bufferSize - 4) / 5;
@@ -146,7 +146,7 @@ public:
         uint8_t respBuffer[responseBufferSize] = {0};
         uint8_t buffer[bufferSize] = {0};
 
-        buffer[0] = FRAME_READ_PROPERTY_FD;
+        buffer[0] = val(P::FRAME_READ_PROPERTY_FD);
         buffer[1] = module.type;
         buffer[2] = module.index;
         buffer[3] = (responseBufferSize - 2) / 5;

@@ -64,7 +64,7 @@ MD::Error_t MD::writeRegister<T>(uint16_t registerId, T registerData)
 
 //Message example:
 Message<float> temperature;
-temperature.messageID = TEMPERATURE;
+temperature.messageID = static_cast<uint16_t>(MDRegister::TEMPERATURE); //Or val(M::Temperature)
 temperature.value = 70.f;
 ```
 
@@ -116,7 +116,7 @@ Error_t readProperty(PDSmodule module, uint8_t propertyId, T &propertyData)
 Error_t readProperties(PDSmodule module, T &...message)
 
 Error_t writeProperty(PDSmodule module, Message<T> propertyData)
-Error_t writeProperty(PDSmodule module, uint8_t propertyId, T propertyData)
+Error_t writeProperty(PDSmodule module, uint8_t propertyId, T propertyData) //or (PDSmodule module, val(PDSRegister::'propertyId_name'), T propertyData)
 Error_t writeProperties(PDSmodule module, T... message)
 ```
 

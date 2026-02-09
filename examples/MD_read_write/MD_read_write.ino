@@ -42,7 +42,7 @@ void loop()
 
     // Read
     md.readRegister(id);
-    md.readRegister(MOSFET_TEMPERATURE, temp);
+    md.readRegister(static_cast<uint16_t>(MDRegister::MOSFET_TEMPERATURE), temp);
 
     Serial.print("ID: ");
     Serial.println(id.value);

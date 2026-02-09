@@ -30,6 +30,10 @@
 
 #elif defined(TEENSYDUINO)
 #include <FlexCAN_T4.h>
+constexpr uint16_t val(PDSRegister r) noexcept
+{
+    return static_cast<uint16_t>(r);
+}
 #elif defined(ARDUINO_ARCH_RENESAS)
 #include <Arduino_CAN.h>
 #else
@@ -37,6 +41,12 @@
 #endif
 
 #define MAB_CAN_BUFF_SIZE 8
+
+constexpr uint16_t val(MDRegister r) noexcept
+{
+    return static_cast<uint16_t>(r);
+}
+
 
 class MAB_DEVICE
 {
