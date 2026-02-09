@@ -24,7 +24,7 @@ public:
             uint8_t bufferSize = 2 + sizeof(uint16_t) + sizeof(registerData);
             uint8_t buffer[bufferSize] = {0};
             uint8_t respBuffer[bufferSize] = {0};
-            buffer[0] = FRAME_WRITE_REGISTER_FD;
+            buffer[0] = val(M::FRAME_WRITE_REGISTER_FD);
             buffer[1] = 0x00;
 
             memcpy(buffer + 2, &registerId, sizeof(uint16_t));
@@ -39,7 +39,7 @@ public:
         {
             uint8_t buffer[MAB_CAN_BUFF_SIZE] = {0};
             uint8_t respBuffer[MAB_CAN_BUFF_SIZE] = {0};
-            buffer[0] = FRAME_WRITE_REGISTER;
+            buffer[0] = val(M::FRAME_WRITE_REGISTER);
             buffer[1] = 0x00;
 
             memcpy(buffer + 2, &registerId, sizeof(uint16_t));
@@ -75,7 +75,7 @@ public:
             uint8_t bufferSize = 2 + sizeof(uint16_t) + sizeof(registerData);
             uint8_t buffer[bufferSize] = {0};
             uint8_t respBuffer[bufferSize] = {0};
-            buffer[0] = FRAME_READ_REGISTER_FD;
+            buffer[0] = val(M::FRAME_READ_REGISTER_FD);
             buffer[1] = 0x00;
 
             memcpy(buffer + 2, &registerId, sizeof(uint16_t));
@@ -92,7 +92,7 @@ public:
         {
             uint8_t buffer[MAB_CAN_BUFF_SIZE] = {0};
             uint8_t respBuffer[MAB_CAN_BUFF_SIZE] = {0};
-            buffer[0] = FRAME_READ_REGISTER;
+            buffer[0] = val(M::FRAME_READ_REGISTER);
             buffer[1] = 0x00;
 
             memcpy(buffer + 2, &registerId, sizeof(uint16_t));
@@ -136,7 +136,7 @@ public:
         uint8_t respBuffer[bufferSize] = {0};
         bufferSize = 2;
 
-        buffer[0] = FRAME_WRITE_REGISTER_FD;
+        buffer[0] = val(M::FRAME_WRITE_REGISTER_FD);
         buffer[1] = 0x00;
 
         ([&]()
@@ -174,7 +174,7 @@ public:
         uint8_t respBuffer[bufferSize] = {0};
         bufferSize = 2;
 
-        buffer[0] = FRAME_READ_REGISTER_FD;
+        buffer[0] = val(M::FRAME_READ_REGISTER_FD);
         buffer[1] = 0x00;
 
         ([&]()

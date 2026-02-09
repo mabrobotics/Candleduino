@@ -29,7 +29,7 @@ void loop()
 
     // Message to read/write
     Message<float> temperature;
-    temperature.messageID = TEMPERATURE;
+    temperature.messageID = static_cast<uint16_t>(P::TEMPERATURE);
     temperature.value = 0.0f;
 
     pds.readProperty(CB, temperature);
@@ -38,7 +38,7 @@ void loop()
 
     // Read raw value
     uint16_t canID = 0;
-    pds.readProperty(CB, CAN_ID_PDS, canID);
+    pds.readProperty(CB, static_cast<uint16_t>(P::CAN_ID_PDS), canID);
 
     Serial.print("CAN ID: ");
     Serial.println(canID);
@@ -50,9 +50,9 @@ void loop()
 
     // or many properties in one frame
     Message<uint32_t> battery_level;
-    battery_level.messageID = BATTERY_VOLTAGE_L1;
+    battery_level.messageID = static_cast<uint16_t>(P::BATTERY_VOLTAGE_L1);
     battery_level.value = 0;
-    temperature.messageID = TEMPERATURE_LIMIT;
+    temperature.messageID = static_cast<uint16_t>(P::TEMPERATURE_LIMIT);
     pds.readProperties(CB, temperature, battery_level);
 
     Serial.print("Bus voltage: ");

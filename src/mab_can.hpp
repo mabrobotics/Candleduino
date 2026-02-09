@@ -8,7 +8,7 @@
 /** @brief Maximum valid CAN device ID. */
 #define CAN_MAX_ID ((uint32_t)2000)
 
-typedef enum
+enum class MDRegister : uint16_t
 {
     /** @brief CAN frame type for writing a MD device register and getting default response. */
     FRAME_WRITE_REGISTER_DEFAULT_RESPONSE = 0x40,
@@ -95,9 +95,12 @@ typedef enum
     /** @brief Motor pole pairs register ID. */
     MOTOR_POLE_PAIRS = 0x011
 
-} MDRegister;
+};
+
+using M = MDRegister;
+
 #if defined(TEENSYDUINO)
-typedef enum
+enum class PDSRegister
 {
     FRAME_WRITE_PROPERTY_FD = 0x21,
     FRAME_READ_PROPERTY_FD = 0x20,
@@ -134,7 +137,9 @@ typedef enum
     FW_VERSION = 0xFE,
     COMMAND = 0xFF,
 
-} PDSRegister;
+};
+
+using P = PDSRegister;
 
 typedef enum
 {

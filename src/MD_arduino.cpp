@@ -2,52 +2,52 @@
 
 Error_t MD::blink()
 {
-    return writeRegister(BLINK, 0x01);
+    return writeRegister(val(M::BLINK), 0x01);
 }
 
 Error_t MD::enable()
 {
-    return writeRegister(CONTROL_WORD, CONTROL_WORD_ENABLE);
+    return writeRegister(val(M::CONTROL_WORD), val(M::CONTROL_WORD_ENABLE));
 }
 
 Error_t MD::disable()
 {
-    return writeRegister(CONTROL_WORD, CONTROL_WORD_DISABLE);
+    return writeRegister(val(M::CONTROL_WORD), val(M::CONTROL_WORD_DISABLE));
 }
 
 Error_t MD::reset()
 {
-    return writeRegister(RESET, 0x01);
+    return writeRegister(val(M::RESET), 0x01);
 }
 
 Error_t MD::clearErrors()
 {
-    return writeRegister(CLEAR_ERRORS, 0x01);
+    return writeRegister(val(M::CLEAR_ERRORS), 0x01);
 }
 
 Error_t MD::save()
 {
-    return writeRegister(SAVE, 0x01);
+    return writeRegister(val(M::SAVE), 0x01);
 }
 
 Error_t MD::zero()
 {
-    return writeRegister(ZERO, 0x01);
+    return writeRegister(val(M::ZERO), 0x01);
 }
 
 Error_t MD::setMotionMode(motionModeMab_E motionMode)
 {
-    return writeRegister(MOTION_MODE_COMMAND, motionMode);
+    return writeRegister(val(M::MOTION_MODE_COMMAND), motionMode);
 }
 
 Error_t MD::getMotionMode(motionModeMab_E &motionMode)
 {
-    return readRegister(MOTION_MODE_STATUS, motionMode);
+    return readRegister(val(M::MOTION_MODE_STATUS), motionMode);
 }
 
 Error_t MD::getPolePairs(uint32_t &polePairs)
 {
-    return readRegister(MOTOR_POLE_PAIRS, polePairs);
+    return readRegister(val(M::MOTOR_POLE_PAIRS), polePairs);
 }
 
 Error_t MD::getMosfetTemperature(float &temperature)
@@ -57,10 +57,10 @@ Error_t MD::getMosfetTemperature(float &temperature)
 
 Error_t MD::setPositionPIDparam(float kp, float ki, float kd, float integralMax)
 {
-    Message<float> m_kp = {POSITION_KP, kp};
-    Message<float> m_ki = {POSITION_KI, kp};
-    Message<float> m_kd = {POSITION_KD, kd};
-    Message<float> m_int = {POSITION_WINDUP, integralMax};
+    Message<float> m_kp = {val(M::POSITION_KP), kp};
+    Message<float> m_ki = {val(M::POSITION_KI), kp};
+    Message<float> m_kd = {val(M::POSITION_KD), kd};
+    Message<float> m_int = {val(M::POSITION_WINDUP), integralMax};
     if (FD)
     {
 #if defined(Teensyduino)
@@ -79,10 +79,10 @@ Error_t MD::setPositionPIDparam(float kp, float ki, float kd, float integralMax)
 
 Error_t MD::setVelocityPIDparam(float kp, float ki, float kd, float integralMax)
 {
-    Message<float> m_kp = {VELOCITY_KP, kp};
-    Message<float> m_ki = {VELOCITY_KI, kp};
-    Message<float> m_kd = {VELOCITY_KD, kd};
-    Message<float> m_int = {VELOCITY_WINDUP, integralMax};
+    Message<float> m_kp = {val(M::VELOCITY_KP), kp};
+    Message<float> m_ki = {val(M::VELOCITY_KI), kp};
+    Message<float> m_kd = {val(M::VELOCITY_KD), kd};
+    Message<float> m_int = {val(M::VELOCITY_WINDUP), integralMax};
     if (FD)
     {
 #if defined(Teensyduino)
@@ -101,8 +101,8 @@ Error_t MD::setVelocityPIDparam(float kp, float ki, float kd, float integralMax)
 
 Error_t MD::setImpedanceParams(float kp, float kd)
 {
-    Message<float> m_kp = {VELOCITY_KP, kp};
-    Message<float> m_kd = {IMPEDANCE_KD, kd};
+    Message<float> m_kp = {val(M::VELOCITY_KP), kp};
+    Message<float> m_kd = {val(M::IMPEDANCE_KD), kd};
     if (FD)
     {
 #if defined(Teensyduino)
@@ -119,35 +119,35 @@ Error_t MD::setImpedanceParams(float kp, float kd)
 
 Error_t MD::getTargetPosition(float &position)
 {
-    return readRegister(MAIN_ENCODER_POS, position);
+    return readRegister(val(M::MAIN_ENCODER_POS), position);
 }
 
 Error_t MD::setTargetPosition(float position)
 {
-    return writeRegister(TARGET_POS, position);
+    return writeRegister(val(M::TARGET_POS), position);
 }
 
 Error_t MD::getTargetVelocity(float &velocity)
 {
-    return readRegister(TARGET_VEL, velocity);
+    return readRegister(val(M::TARGET_VEL), velocity);
 }
 
 Error_t MD::setTargetVelocity(float velocity)
 {
-    return writeRegister(TARGET_VEL, velocity);
+    return writeRegister(val(M::TARGET_VEL), velocity);
 }
 
 Error_t MD::getMainEncoderPosition(float &position)
 {
-    return readRegister(MAIN_ENCODER_POS, position);
+    return readRegister(val(M::MAIN_ENCODER_POS), position);
 }
 
 Error_t MD::getOutputEncoderPos(float &position)
 {
-    return readRegister(OUTPUT_ENCODER_POS, position);
+    return readRegister(val(M::OUTPUT_ENCODER_POS), position);
 }
 
 Error_t MD::getOutputEncoderVel(float &velocity)
 {
-    return readRegister(OUTPUT_ENCODER_VEL, velocity);
+    return readRegister(val(M::OUTPUT_ENCODER_VEL), velocity);
 }

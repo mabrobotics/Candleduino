@@ -182,7 +182,6 @@ void MAB_DEVICE::handleMessageFD(const CANFD_message_t &msg)
 #else
 Error_t MAB_DEVICE::writeRead(uint8_t buffer[8], uint8_t respBuffer[8])
 {
-    bool popped = false;
     CanMsg const msg(CanStandardId(m_canId), MAB_CAN_BUFF_SIZE, buffer);
 
     if (CAN.write(msg) == 1)
