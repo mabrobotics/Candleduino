@@ -7,7 +7,7 @@ uint32_t MAB_DEVICE::rxFDID = 0;
 FifoCANFD_S MAB_DEVICE::QUEUE_FD;
 #endif
 
-#if defined(ARDUINO_ARCH_AVR)
+#if defined(ARDUINO_ARCH_AVR) || defined(ARDUINO_GIGA)
 
 Error_t MAB_DEVICE::init()
 {
@@ -27,7 +27,7 @@ Error_t MAB_DEVICE::writeRead(uint8_t buffer[8], uint8_t respBuffer[8])
 {
     bool popped = false;
     m_CAN.sendMsgBuf(m_canId, 0, MAB_CAN_BUFF_SIZE, buffer);
-    _delay_us(500);
+    delay(1);
     if (MAB_DEVICE::receive() != Error_t::OK)
         return Error_t::NOT_CONNECTED;
 

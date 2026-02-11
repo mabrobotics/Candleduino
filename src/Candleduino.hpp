@@ -23,7 +23,7 @@
 #include "mab_can.hpp"
 #include "mab_queue/mab_queue.h"
 
-#if defined(ARDUINO_ARCH_AVR)
+#if defined(ARDUINO_ARCH_AVR) || defined(ARDUINO_GIGA)
 #include "mcp_canbus.h"
 #include "SPI.h"
 #elif defined(ARDUINO_ARCH_SAM) || defined(ARDUINO_ARCH_SAMD)
@@ -47,13 +47,12 @@ constexpr uint16_t val(MDRegister r) noexcept
     return static_cast<uint16_t>(r);
 }
 
-
 class MAB_DEVICE
 {
 
 public:
     bool FD = false;
-#if defined(ARDUINO_ARCH_AVR)
+#if defined(ARDUINO_ARCH_AVR) || defined(ARDUINO_GIGA)
     MCP_CAN m_CAN;
 #endif
     /// @brief MD can node ID
@@ -74,7 +73,7 @@ public:
     int m_SPI_CS_PIN = 9;
 
 public:
-#if defined(ARDUINO_ARCH_AVR)
+#if defined(ARDUINO_ARCH_AVR) || defined(ARDUINO_GIGA)
 
     /// @brief Create MD object with deafult SPI CS pin 9
     /// @return
